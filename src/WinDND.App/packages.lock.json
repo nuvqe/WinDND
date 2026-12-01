@@ -1,7 +1,7 @@
 {
   "version": 1,
   "dependencies": {
-    "net10.0-windows10.0.17763": {
+    "net11.0-windows10.0.17763": {
       "HidSharp": {
         "type": "Direct",
         "requested": "[2.6.4, )",
@@ -10,14 +10,14 @@
       },
       "Microsoft.NET.ILLink.Tasks": {
         "type": "Direct",
-        "requested": "[10.0.11, )",
-        "resolved": "10.0.11",
-        "contentHash": "IBf7lbovvjGWVWXZX5cJ/cO0WXbId0Zq4BuSeT94mGZuOAP66oMeH9PTBZ9Jpp3Jb6jtK0qm/NyUbPRo1gC/wQ=="
+        "requested": "[11.0.0, )",
+        "resolved": "11.0.0",
+        "contentHash": "gK2aq4XvChj5kvozpPHrkfKkr7zc5Z4xoTrJb4GPZzDEPMlCk0TX632bwY3LsWcX2UVcVRQBBGzsBGC2lq6YhA=="
       },
       "CronExpressionDescriptor": {
         "type": "Transitive",
-        "resolved": "2.51.0",
-        "contentHash": "HL9DICwTMJBbGcQSQxDp0WmsrH5YOPWFRnAcGXnsFwKOy+7lHcXLQLU4urSNrVkIhySdtmdk4utsWmZ6FJ6flA=="
+        "resolved": "3.7.0",
+        "contentHash": "1ze7s3Qj+LcGbIr5mOeP2RjgceVP53kMGFXmitO71HJGzZQsgY5cj/IjIBUJfkzkCfpxq54N7W8XbOJ0VeAUJw=="
       },
       "Cronos": {
         "type": "Transitive",
@@ -27,11 +27,11 @@
       "windnd.core": {
         "type": "Project",
         "dependencies": {
-          "CronExpressionDescriptor": "[2.51.0, )",
+          "CronExpressionDescriptor": "[3.7.0, )",
           "Cronos": "[0.13.0, )"
         }
       }
     },
-    "net10.0-windows10.0.17763/win-x64": {}
+    "net11.0-windows10.0.17763/win-x64": {}
   }
 }

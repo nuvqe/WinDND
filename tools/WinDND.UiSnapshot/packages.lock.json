@@ -1,11 +1,11 @@
 {
   "version": 1,
   "dependencies": {
-    "net10.0-windows10.0.17763": {
+    "net11.0-windows10.0.17763": {
       "CronExpressionDescriptor": {
         "type": "Transitive",
-        "resolved": "2.51.0",
-        "contentHash": "HL9DICwTMJBbGcQSQxDp0WmsrH5YOPWFRnAcGXnsFwKOy+7lHcXLQLU4urSNrVkIhySdtmdk4utsWmZ6FJ6flA=="
+        "resolved": "3.7.0",
+        "contentHash": "1ze7s3Qj+LcGbIr5mOeP2RjgceVP53kMGFXmitO71HJGzZQsgY5cj/IjIBUJfkzkCfpxq54N7W8XbOJ0VeAUJw=="
       },
       "Cronos": {
         "type": "Transitive",
@@ -27,11 +27,11 @@
       "windnd.core": {
         "type": "Project",
         "dependencies": {
-          "CronExpressionDescriptor": "[2.51.0, )",
+          "CronExpressionDescriptor": "[3.7.0, )",
           "Cronos": "[0.13.0, )"
         }
       }
     },
-    "net10.0-windows10.0.17763/win-x64": {}
+    "net11.0-windows10.0.17763/win-x64": {}
   }
 }

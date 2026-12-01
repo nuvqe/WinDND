@@ -39,6 +39,8 @@ try {
     if (-not $SkipTests) {
         dotnet test .\tests\WinDND.Core.Tests\WinDND.Core.Tests.csproj -c Release
         if ($LASTEXITCODE -ne 0) { throw "WinDND tests failed." }
+        dotnet test .\tests\WinDND.Audio.Tests\WinDND.Audio.Tests.csproj -c Release
+        if ($LASTEXITCODE -ne 0) { throw "WinDND audio tests failed." }
     }
 
     dotnet build .\installer\WinDND.Installer\WinDND.Installer.wixproj -c Release `

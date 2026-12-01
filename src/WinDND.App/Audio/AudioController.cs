@@ -9,8 +9,18 @@ internal sealed class AudioController
     private static readonly Guid EndpointVolumeId = new("5CDF2C82-841E-4546-9722-0CF74078229A");
     private static readonly Guid EventContext = new("04B31C46-6009-48CE-A65A-1EAB459A55B9");
     private readonly object _sync = new();
+    private readonly Action<MicrophoneScope, Action<string, IAudioEndpointVolume>> _forEachMicrophone;
     private Dictionary<string, AudioEndpointState>? _outputSnapshot;
     private Dictionary<string, AudioEndpointState>? _microphoneSnapshot;
+
+    public AudioController() : this(ForEachMicrophone)
+    {
+    }
+
+    internal AudioController(Action<MicrophoneScope, Action<string, IAudioEndpointVolume>> forEachMicrophone)
+    {
+        _forEachMicrophone = forEachMicrophone;
+    }
 
     public bool AreAllMuted()
     {
@@ -92,16 +102,20 @@ internal sealed class AudioController
             if (!current.All(state => state.Muted))
             {
                 _microphoneSnapshot = current.ToDictionary(state => state.Id, StringComparer.Ordinal);
-                ForEachMicrophone(scope, (_, volume) => SetMute(volume, true));
+                _forEachMicrophone(scope, (_, volume) => SetMute(volume, true));
                 return true;
             }
 
             Dictionary<string, AudioEndpointState>? snapshot = _microphoneSnapshot;
-            ForEachMicrophone(scope, (id, volume) =>
+            _forEachMicrophone(scope, (id, volume) =>
             {
                 bool muted = snapshot is not null && snapshot.TryGetValue(id, out AudioEndpointState? previous)
                     ? previous.Muted
                     : false;
+                if (!muted)
+                {
+                    SetVolume(volume, 0.9f);
+                }
                 SetMute(volume, muted);
             });
             _microphoneSnapshot = null;
@@ -170,10 +184,10 @@ internal sealed class AudioController
         return result;
     }
 
-    private static IReadOnlyList<AudioEndpointState> ReadMicrophoneStates(MicrophoneScope scope)
+    private IReadOnlyList<AudioEndpointState> ReadMicrophoneStates(MicrophoneScope scope)
     {
         List<AudioEndpointState> result = [];
-        ForEachMicrophone(scope, (id, volume) =>
+        _forEachMicrophone(scope, (id, volume) =>
         {
             volume.GetMute(out bool muted);
             volume.GetMasterVolumeLevelScalar(out float level);

@@ -1,12 +1,12 @@
 {
   "version": 1,
   "dependencies": {
-    "net10.0": {
+    "net11.0": {
       "CronExpressionDescriptor": {
         "type": "Direct",
-        "requested": "[2.51.0, )",
-        "resolved": "2.51.0",
-        "contentHash": "HL9DICwTMJBbGcQSQxDp0WmsrH5YOPWFRnAcGXnsFwKOy+7lHcXLQLU4urSNrVkIhySdtmdk4utsWmZ6FJ6flA=="
+        "requested": "[3.7.0, )",
+        "resolved": "3.7.0",
+        "contentHash": "1ze7s3Qj+LcGbIr5mOeP2RjgceVP53kMGFXmitO71HJGzZQsgY5cj/IjIBUJfkzkCfpxq54N7W8XbOJ0VeAUJw=="
       },
       "Cronos": {
         "type": "Direct",

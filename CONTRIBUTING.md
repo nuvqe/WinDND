@@ -4,7 +4,7 @@ Open an issue before starting a substantial change so the intended behavior can 
 
 ## Development
 
-WinDND requires Windows 10 1809 or later and the .NET 10 SDK. Run the canonical build from PowerShell:
+WinDND requires Windows 10 1809 or later and the .NET 11 SDK. Run the canonical build from PowerShell:
 
 ```powershell
 .\build.ps1

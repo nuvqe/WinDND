@@ -5,7 +5,7 @@
   <a href="https://github.com/nuvqe/WinDND/actions/workflows/build.yml"><img src="https://github.com/nuvqe/WinDND/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
   <a href="https://github.com/nuvqe/WinDND/releases/latest"><img src="https://img.shields.io/github/v/release/nuvqe/WinDND?display_name=tag&amp;sort=semver" alt="Latest release"></a>
   <a href="#requirements"><img src="https://img.shields.io/badge/Windows-10%201809%2B-0078D4?logo=windows" alt="Windows 10 version 1809 or later"></a>
-  <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet" alt=".NET 10"></a>
+  <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/.NET-11-512BD4?logo=dotnet" alt=".NET 11"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-D22128" alt="Apache License 2.0"></a>
 </p>
 <p align="center">
@@ -96,6 +96,8 @@ F13/F14 routing is also configurable:
 
 Button actions, indicators, RGB colors, microphone scope, key routing, USB vendor/product IDs, and automatic key programming are configurable. The initial profile targets vendor ID `8089` and product IDs `0002`, `0003`, and `000C`.
 
+Unmuting a microphone sets its input level to 90%.
+
 WinDND combines Windows Raw Input with a foreground-aware keyboard hook so configured actions continue to run while an RDP client or another application has focus. Key suppression is best effort because some remote-access clients capture physical keyboard input before ordinary desktop hooks; such a client might still receive the otherwise harmless F13/F14 key even in **WinDND only** mode.
 
 WinDND synchronizes both indicators with the current audio state when it starts and turns both indicators off during a graceful exit or when the hardware controller is disabled.
@@ -124,7 +126,7 @@ Exit code `0` means the check succeeded; details are written to the application 
 
 ## Build and test
 
-Development requires the .NET 10 SDK. The installer restores the pinned WiX 7.0.0 SDK automatically; its project records the owner's acceptance of the WiX OSMF EULA v1.1 under EULA ID `wix7`.
+Development requires the .NET 11 SDK. The installer restores the pinned WiX 7.0.1 SDK automatically; its project records the owner's acceptance of the WiX OSMF EULA v1.1 under EULA ID `wix7`.
 
 ```powershell
 .\build.ps1
