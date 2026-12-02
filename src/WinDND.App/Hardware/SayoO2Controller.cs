@@ -41,7 +41,7 @@ internal sealed class SayoO2Controller(IAppLogger logger) : IDisposable
     public void Update(
         HardwareControllerSettings settings,
         bool microphoneMuted,
-        bool outputMuted,
+        bool outputSilent,
         bool force = false)
     {
         if (!settings.Enabled)
@@ -60,10 +60,8 @@ internal sealed class SayoO2Controller(IAppLogger logger) : IDisposable
             force = true;
         }
 
-        Color mutedColor = ParseColor(settings.MutedColor);
-        Color unmutedColor = ParseColor(settings.UnmutedColor);
-        Color leftColor = ResolveColor(settings.LeftIndicator, microphoneMuted, outputMuted, mutedColor, unmutedColor);
-        Color rightColor = ResolveColor(settings.RightIndicator, microphoneMuted, outputMuted, mutedColor, unmutedColor);
+        Color leftColor = ResolveColor(settings.LeftIndicator, microphoneMuted, outputSilent, settings);
+        Color rightColor = ResolveColor(settings.RightIndicator, microphoneMuted, outputSilent, settings);
         bool keysReady = !settings.ConfigureKeys || _keysConfigured;
         if (!force && _devicePath is not null && keysReady &&
             _lastLeftColor == leftColor && _lastRightColor == rightColor &&
@@ -340,16 +338,15 @@ internal sealed class SayoO2Controller(IAppLogger logger) : IDisposable
         return response;
     }
 
-    private static Color ResolveColor(
+    internal static Color ResolveColor(
         HardwareIndicator indicator,
         bool microphoneMuted,
-        bool outputMuted,
-        Color mutedColor,
-        Color unmutedColor) => indicator switch
+        bool outputSilent,
+        HardwareControllerSettings settings) => indicator switch
         {
             HardwareIndicator.None => Color.Black,
-            HardwareIndicator.Microphone => microphoneMuted ? mutedColor : unmutedColor,
-            HardwareIndicator.Output => outputMuted ? mutedColor : unmutedColor,
+            HardwareIndicator.Microphone => ParseColor(microphoneMuted ? settings.MutedColor : settings.UnmutedColor),
+            HardwareIndicator.Output => ParseColor(outputSilent ? settings.OutputMutedColor : settings.OutputUnmutedColor),
             _ => Color.Black
         };
 
@@ -372,7 +369,9 @@ internal sealed class SayoO2Controller(IAppLogger logger) : IDisposable
         settings.LeftIndicator,
         settings.RightIndicator,
         settings.MutedColor,
-        settings.UnmutedColor);
+        settings.UnmutedColor,
+        settings.OutputMutedColor,
+        settings.OutputUnmutedColor);
 
     private void Reset()
     {

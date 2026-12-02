@@ -16,9 +16,11 @@ public sealed class HardwareControllerSettingsTests
         Assert.AreEqual(HardwareButtonAction.ToggleMicrophone, settings.LeftButtonAction);
         Assert.AreEqual(HardwareButtonAction.ToggleOutput, settings.RightButtonAction);
         Assert.AreEqual(HardwareIndicator.Microphone, settings.LeftIndicator);
-        Assert.AreEqual(HardwareIndicator.Microphone, settings.RightIndicator);
+        Assert.AreEqual(HardwareIndicator.Output, settings.RightIndicator);
         Assert.AreEqual("#FF0000", settings.MutedColor);
         Assert.AreEqual("#0000FF", settings.UnmutedColor);
+        Assert.AreEqual("#FF0000", settings.OutputMutedColor);
+        Assert.AreEqual("#00FF00", settings.OutputUnmutedColor);
         CollectionAssert.AreEqual(new[] { 0x0002, 0x0003, 0x000C }, settings.ProductIds);
     }
 

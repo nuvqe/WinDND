@@ -35,7 +35,7 @@ internal sealed class SettingsStore
         try
         {
             string json = File.ReadAllText(_path);
-            AppSettings settings = JsonSerializer.Deserialize<AppSettings>(json, JsonOptions) ?? new AppSettings();
+            AppSettings settings = DeserializeSettings(json);
             settings.Rules ??= [];
             settings.Hardware ??= new HardwareControllerSettings();
             settings.Hardware.ProductIds ??= [0x0002, 0x0003, 0x000C];
@@ -53,6 +53,43 @@ internal sealed class SettingsStore
             _logger.Error($"Could not load settings from '{_path}'. Defaults will be used.", ex, 2100);
             return new AppSettings();
         }
+    }
+
+    internal static AppSettings DeserializeSettings(string json)
+    {
+        using JsonDocument document = JsonDocument.Parse(json);
+        JsonElement root = document.RootElement;
+        AppSettings settings = root.Deserialize<AppSettings>(JsonOptions) ?? new AppSettings();
+
+        if (root.ValueKind == JsonValueKind.Object &&
+            TryGetProperty(root, "hardware", out JsonElement hardware) &&
+            hardware.ValueKind == JsonValueKind.Object &&
+            !TryGetProperty(hardware, "outputUnmutedColor", out _) &&
+            settings.Hardware is not null &&
+            settings.Hardware.LeftButtonAction == HardwareButtonAction.ToggleMicrophone &&
+            settings.Hardware.RightButtonAction == HardwareButtonAction.ToggleOutput &&
+            settings.Hardware.LeftIndicator == HardwareIndicator.Microphone &&
+            settings.Hardware.RightIndicator == HardwareIndicator.Microphone)
+        {
+            settings.Hardware.RightIndicator = HardwareIndicator.Output;
+        }
+
+        return settings;
+    }
+
+    private static bool TryGetProperty(JsonElement element, string name, out JsonElement value)
+    {
+        foreach (JsonProperty property in element.EnumerateObject())
+        {
+            if (property.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+            {
+                value = property.Value;
+                return true;
+            }
+        }
+
+        value = default;
+        return false;
     }
 
     public void Save(AppSettings settings)

@@ -11,9 +11,8 @@ SayoDevice O2/O2C-compatible controller support uses the vendor's published HID 
 | F13/F14 key routing | WinDND only |
 | Left key | `F13`, toggle all active microphones |
 | Right key | `F14`, toggle output sound |
-| Both indicators | Microphone state |
-| Muted color | Red (`#FF0000`) |
-| Unmuted color | Blue (`#0000FF`) |
+| Left indicator | Microphone state, red (`#FF0000`) when muted and blue (`#0000FF`) when unmuted |
+| Right indicator | Output state, red (`#FF0000`) when every output is muted or at zero volume and green (`#00FF00`) otherwise |
 
 ## First connection
 
@@ -36,8 +35,8 @@ Get-CimInstance Win32_PnPEntity |
 
 - Press the left button repeatedly and confirm every active input changes state exactly once per press.
 - Confirm red means every selected microphone is muted.
-- Unmute any selected microphone outside WinDND and confirm both indicators change to blue within a few seconds.
-- Press the right button and confirm all active outputs mute and restore their previous levels.
+- Unmute any selected microphone outside WinDND and confirm the left indicator changes to blue within a few seconds.
+- Press the right button and confirm all active outputs mute and restore their previous levels, with the right indicator changing between red and green.
 - Test built-in, USB, Bluetooth, dock, webcam, and virtual audio devices that you actually use.
 - Test while Teams, Zoom, a browser call, or another conferencing application is running.
 - With an RDP window focused, confirm the local action still runs in **WinDND only** and **WinDND and foreground application** modes, and does not run in **Foreground application only** mode.

@@ -24,6 +24,8 @@ internal sealed class SettingsForm : Form
     private readonly ComboBox _rightIndicator = new();
     private readonly TextBox _mutedColor = new();
     private readonly TextBox _unmutedColor = new();
+    private readonly TextBox _outputMutedColor = new();
+    private readonly TextBox _outputUnmutedColor = new();
     private readonly CheckBox _configureKeys = new();
     private readonly TextBox _vendorId = new();
     private readonly TextBox _productIds = new();
@@ -123,8 +125,13 @@ internal sealed class SettingsForm : Form
             Margin = Padding.Empty
         };
         Button save = new() { Text = "Save", AutoSize = true };
-        Button cancel = new() { Text = "Cancel", AutoSize = true, DialogResult = DialogResult.Cancel };
+        Button cancel = new() { Text = "Cancel", AutoSize = true, CausesValidation = false };
         save.Click += (_, _) => SaveAndClose();
+        cancel.Click += (_, _) =>
+        {
+            DialogResult = DialogResult.Cancel;
+            Close();
+        };
         actionButtons.Controls.Add(save);
         actionButtons.Controls.Add(cancel);
         footer.Controls.Add(actionButtons, 1, 0);
@@ -142,7 +149,7 @@ internal sealed class SettingsForm : Form
             _status.ForeColor = SystemColors.GrayText;
             _status.Text = _tabs.SelectedIndex == 0
                 ? "Later rows win if rules occur at the same time."
-                : "Muted and unmuted indicators use red and blue by default.";
+                : "Set indicator colors using #RRGGBB.";
         };
 
         TableLayoutPanel formLayout = new()
@@ -163,15 +170,15 @@ internal sealed class SettingsForm : Form
         TabPage page = new("Hardware controller") { Padding = new Padding(12), AutoScroll = true };
         TableLayoutPanel root = new()
         {
-            Dock = DockStyle.Fill,
+            Dock = DockStyle.Top,
+            AutoSize = true,
             ColumnCount = 1,
-            RowCount = 5
+            RowCount = 4
         };
         root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
         _hardwareEnabled.AutoSize = true;
         _hardwareEnabled.Text = "Enable USB safe-button controller";
@@ -196,7 +203,7 @@ internal sealed class SettingsForm : Form
             Padding = new Padding(10),
             Margin = new Padding(0, 0, 0, 10)
         };
-        TableLayoutPanel behavior = CreateSettingsTable(6);
+        TableLayoutPanel behavior = CreateSettingsTable(7);
         ConfigureDropDown(_microphoneScope, "All active input devices", "Default communications input");
         ConfigureDropDown(
             _keyRouting,
@@ -219,18 +226,8 @@ internal sealed class SettingsForm : Form
         AddButtonBehaviorRow(behavior, 3, "Left button (F13)", _leftAction, _leftIndicator);
         AddButtonBehaviorRow(behavior, 4, "Right button (F14)", _rightAction, _rightIndicator);
 
-        TableLayoutPanel colors = new() { AutoSize = true, Dock = DockStyle.Fill, ColumnCount = 4 };
-        colors.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        colors.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-        colors.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        colors.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-        _mutedColor.Width = 90;
-        _unmutedColor.Width = 90;
-        colors.Controls.Add(new Label { Text = "Muted", AutoSize = true, Anchor = AnchorStyles.Left }, 0, 0);
-        colors.Controls.Add(_mutedColor, 1, 0);
-        colors.Controls.Add(new Label { Text = "Unmuted", AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(12, 3, 3, 3) }, 2, 0);
-        colors.Controls.Add(_unmutedColor, 3, 0);
-        AddSettingRow(behavior, 5, "RGB colors (#RRGGBB)", colors);
+        AddSettingRow(behavior, 5, "Microphone colors", CreateColorInputs(_mutedColor, _unmutedColor, "Muted", "Unmuted"));
+        AddSettingRow(behavior, 6, "Speaker colors", CreateColorInputs(_outputMutedColor, _outputUnmutedColor, "Silent", "Sound on"));
         behaviorGroup.Controls.Add(behavior);
         root.Controls.Add(behaviorGroup, 0, 2);
 
@@ -299,6 +296,22 @@ internal sealed class SettingsForm : Form
         values.Controls.Add(action, 0, 0);
         values.Controls.Add(indicator, 1, 0);
         AddSettingRow(table, row, label, values);
+    }
+
+    private static TableLayoutPanel CreateColorInputs(TextBox muted, TextBox unmuted, string mutedLabel, string unmutedLabel)
+    {
+        TableLayoutPanel colors = new() { AutoSize = true, Dock = DockStyle.Fill, ColumnCount = 4 };
+        colors.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        colors.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        colors.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        colors.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        muted.Width = 90;
+        unmuted.Width = 90;
+        colors.Controls.Add(new Label { Text = mutedLabel, AutoSize = true, Anchor = AnchorStyles.Left }, 0, 0);
+        colors.Controls.Add(muted, 1, 0);
+        colors.Controls.Add(new Label { Text = unmutedLabel, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(12, 3, 3, 3) }, 2, 0);
+        colors.Controls.Add(unmuted, 3, 0);
+        return colors;
     }
 
     private static void ConfigureDropDown(ComboBox comboBox, params string[] items)
@@ -375,6 +388,8 @@ internal sealed class SettingsForm : Form
         _rightIndicator.SelectedIndex = ToIndicatorIndex(hardware.RightIndicator);
         _mutedColor.Text = hardware.MutedColor;
         _unmutedColor.Text = hardware.UnmutedColor;
+        _outputMutedColor.Text = hardware.OutputMutedColor;
+        _outputUnmutedColor.Text = hardware.OutputUnmutedColor;
         _configureKeys.Checked = hardware.ConfigureKeys;
         _vendorId.Text = hardware.VendorId.ToString("X4");
         _productIds.Text = string.Join(", ", hardware.ProductIds.Select(id => id.ToString("X4")));
@@ -483,12 +498,22 @@ internal sealed class SettingsForm : Form
 
         if (!IsRgbColor(_mutedColor.Text))
         {
-            return ShowHardwareValidation("Muted color must use #RRGGBB format.", _mutedColor);
+            return ShowHardwareValidation("Microphone muted color must use #RRGGBB format.", _mutedColor);
         }
 
         if (!IsRgbColor(_unmutedColor.Text))
         {
-            return ShowHardwareValidation("Unmuted color must use #RRGGBB format.", _unmutedColor);
+            return ShowHardwareValidation("Microphone unmuted color must use #RRGGBB format.", _unmutedColor);
+        }
+
+        if (!IsRgbColor(_outputMutedColor.Text))
+        {
+            return ShowHardwareValidation("Speaker silent color must use #RRGGBB format.", _outputMutedColor);
+        }
+
+        if (!IsRgbColor(_outputUnmutedColor.Text))
+        {
+            return ShowHardwareValidation("Speaker sound-on color must use #RRGGBB format.", _outputUnmutedColor);
         }
 
         settings = new HardwareControllerSettings
@@ -504,6 +529,8 @@ internal sealed class SettingsForm : Form
             RightIndicator = FromIndicatorIndex(_rightIndicator.SelectedIndex),
             MutedColor = _mutedColor.Text.Trim().ToUpperInvariant(),
             UnmutedColor = _unmutedColor.Text.Trim().ToUpperInvariant(),
+            OutputMutedColor = _outputMutedColor.Text.Trim().ToUpperInvariant(),
+            OutputUnmutedColor = _outputUnmutedColor.Text.Trim().ToUpperInvariant(),
             ConfigureKeys = _configureKeys.Checked,
             VendorId = vendorId,
             ProductIds = productIds.Distinct().ToList()

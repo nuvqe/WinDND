@@ -14,11 +14,15 @@ public sealed class HardwareControllerSettings
 
     public HardwareIndicator LeftIndicator { get; set; } = HardwareIndicator.Microphone;
 
-    public HardwareIndicator RightIndicator { get; set; } = HardwareIndicator.Microphone;
+    public HardwareIndicator RightIndicator { get; set; } = HardwareIndicator.Output;
 
     public string MutedColor { get; set; } = "#FF0000";
 
     public string UnmutedColor { get; set; } = "#0000FF";
+
+    public string OutputMutedColor { get; set; } = "#FF0000";
+
+    public string OutputUnmutedColor { get; set; } = "#00FF00";
 
     public bool ConfigureKeys { get; set; } = true;
 
@@ -37,6 +41,8 @@ public sealed class HardwareControllerSettings
         RightIndicator = RightIndicator,
         MutedColor = MutedColor,
         UnmutedColor = UnmutedColor,
+        OutputMutedColor = OutputMutedColor,
+        OutputUnmutedColor = OutputUnmutedColor,
         ConfigureKeys = ConfigureKeys,
         VendorId = VendorId,
         ProductIds = [.. ProductIds]

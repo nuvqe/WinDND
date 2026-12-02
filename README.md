@@ -84,7 +84,8 @@ The **Hardware controller** tab provides configurable support for SayoDevice O2/
 | --- | --- |
 | Left button / `F13` | Toggle all active microphones. |
 | Right button / `F14` | Toggle all output sound. |
-| Both RGB indicators | Red when every selected microphone is muted; blue otherwise. |
+| Left RGB indicator | Red when every selected microphone is muted; blue otherwise. |
+| Right RGB indicator | Red when every output is muted or at zero volume; green otherwise. |
 
 F13/F14 routing is also configurable:
 
@@ -94,7 +95,7 @@ F13/F14 routing is also configurable:
 | **Foreground application only** | Do not run a WinDND action; pass the original key to the focused application or RDP session. |
 | **WinDND and foreground application** | Run the WinDND action and also pass the original key to the focused application or RDP session. |
 
-Button actions, indicators, RGB colors, microphone scope, key routing, USB vendor/product IDs, and automatic key programming are configurable. The initial profile targets vendor ID `8089` and product IDs `0002`, `0003`, and `000C`.
+Button actions, indicators, muted and unmuted colors for microphones and speakers, microphone scope, key routing, USB vendor/product IDs, and automatic key programming are configurable. The initial profile targets vendor ID `8089` and product IDs `0002`, `0003`, and `000C`.
 
 Unmuting a microphone sets its input level to 90%.
 

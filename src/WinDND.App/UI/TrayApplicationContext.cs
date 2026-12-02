@@ -95,6 +95,7 @@ internal sealed class TrayApplicationContext : ApplicationContext
             bool muted = _audio.ToggleManualMute();
             _logger.Information(muted ? "Sound manually muted." : "Sound manually restored.", 1200);
             UpdateTrayPresentation();
+            RefreshHardware(force: true);
         }
         catch (Exception ex)
         {
@@ -249,15 +250,15 @@ internal sealed class TrayApplicationContext : ApplicationContext
     {
         if (!_settings.Hardware.Enabled)
         {
-            _hardwareController.Update(_settings.Hardware, microphoneMuted: false, outputMuted: false, force);
+            _hardwareController.Update(_settings.Hardware, microphoneMuted: false, outputSilent: false, force);
             return;
         }
 
         try
         {
             bool microphoneMuted = _audio.AreAllMicrophonesMuted(_settings.Hardware.MicrophoneScope);
-            bool outputMuted = _audio.AreAllMuted();
-            _hardwareController.Update(_settings.Hardware, microphoneMuted, outputMuted, force);
+            bool outputSilent = _audio.AreAllOutputsSilent();
+            _hardwareController.Update(_settings.Hardware, microphoneMuted, outputSilent, force);
             _hardwareRefreshErrorLogged = false;
         }
         catch (Exception ex)

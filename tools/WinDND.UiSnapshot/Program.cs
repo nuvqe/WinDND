@@ -41,7 +41,7 @@ Label status = FindControls(form)
     .OfType<Label>()
     .Single(control =>
         control.Text.StartsWith("Later rows win", StringComparison.Ordinal) ||
-        control.Text.StartsWith("Muted and unmuted indicators", StringComparison.Ordinal));
+        control.Text.StartsWith("Set indicator colors", StringComparison.Ordinal));
 Button save = FindControls(form).OfType<Button>().Single(control => control.Text == "Save");
 Button cancel = FindControls(form).OfType<Button>().Single(control => control.Text == "Cancel");
 Rectangle statusBounds = GetFormBounds(form, status);

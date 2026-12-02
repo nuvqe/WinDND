@@ -31,6 +31,17 @@ internal sealed class AudioController
         }
     }
 
+    public bool AreAllOutputsSilent()
+    {
+        lock (_sync)
+        {
+            return AreAllOutputsSilent(ReadStates(EDataFlow.Render));
+        }
+    }
+
+    internal static bool AreAllOutputsSilent(IReadOnlyList<AudioEndpointState> states) =>
+        states.Count > 0 && states.All(state => state.Muted || state.Volume <= 0f);
+
     public int VerifyAccess()
     {
         lock (_sync)

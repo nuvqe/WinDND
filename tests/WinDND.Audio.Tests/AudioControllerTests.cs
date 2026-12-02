@@ -7,6 +7,16 @@ namespace WinDND.Audio.Tests;
 public sealed class AudioControllerTests
 {
     [TestMethod]
+    public void OutputIsSilentWhenEveryEndpointIsMutedOrAtZeroVolume()
+    {
+        Assert.IsFalse(AudioController.AreAllOutputsSilent([]));
+        Assert.IsTrue(AudioController.AreAllOutputsSilent(
+            [new("muted", true, 0.5f), new("zero", false, 0f)]));
+        Assert.IsFalse(AudioController.AreAllOutputsSilent(
+            [new("muted", true, 0.5f), new("audible", false, 0.5f)]));
+    }
+
+    [TestMethod]
     public void ToggleMicrophone_RestoresMuteStatesAndSetsUnmutedLevels()
     {
         FakeEndpointVolume active = new(muted: false, level: 0.2f);
