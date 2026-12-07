@@ -3,7 +3,7 @@
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CronExpressionDescriptor" Version="3.7.0" />
+    <PackageReference Include="CronExpressionDescriptor" Version="3.14.0" />
     <PackageReference Include="Cronos" Version="0.13.0" />
   </ItemGroup>
 </Project>
