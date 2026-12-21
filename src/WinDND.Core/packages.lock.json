@@ -4,9 +4,9 @@
     "net11.0": {
       "CronExpressionDescriptor": {
         "type": "Direct",
-        "requested": "[3.7.0, )",
-        "resolved": "3.7.0",
-        "contentHash": "1ze7s3Qj+LcGbIr5mOeP2RjgceVP53kMGFXmitO71HJGzZQsgY5cj/IjIBUJfkzkCfpxq54N7W8XbOJ0VeAUJw=="
+        "requested": "[3.19.0, )",
+        "resolved": "3.19.0",
+        "contentHash": "Hbv+XhEACtYFMX53eh/HkmgeBmYo12gO2hhrHDwT9KVJr+Dx+lt30C8DRQAIZqJ9BLJO50RONiQRlqhtfFASVQ=="
       },
       "Cronos": {
         "type": "Direct",
